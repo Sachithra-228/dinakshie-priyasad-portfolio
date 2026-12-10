@@ -11,7 +11,7 @@
   <meta name="theme-color" content="#070b1f">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Noto+Serif+Sinhala:wght@500&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -31,7 +31,6 @@
     </svg>
     <div class="loader-text">
       <p class="loader-name">Dinakshie</p>
-      <p class="loader-si" lang="si">දිනක්ෂි</p>
       <p class="loader-pct">plotting the stars · <b id="pct">0</b>%</p>
     </div>
     <button type="button" class="loader-skip" id="skip">Skip</button>
@@ -61,10 +60,9 @@
       <div class="hero-copy">
         <p class="eyebrow">Actress · Television presenter · Colombo</p>
         <h1><span>Dinakshie</span><span class="gold">Priyasad</span></h1>
-        <p class="si" lang="si">දිනක්ෂි ප්‍රියසාද්</p>
         <p class="lede">Her first film role came at two years old. Three decades later, she is still adding stars to the chart.</p>
         <div class="cta">
-          <a class="btn" href="#films">Trace the constellation</a>
+          <a class="btn" href="#films">See her films</a>
           <button type="button" class="btn line" id="heroWish">Make a wish ✦</button>
         </div>
       </div>
@@ -86,52 +84,58 @@
       <div><b data-count="1.2" data-dec="1" data-suffix="M">1.2M</b><span>Instagram followers, Dec 2026</span></div>
     </section>
 
-    <!-- ============ ORBIT ============ -->
-    <section class="orbit" id="orbit">
+    <div class="ribbon" id="ribbon" aria-hidden="true"></div>
+
+    <!-- ============ HER WORLD: four photo panels ============ -->
+    <section class="world" id="orbit">
       <header class="head reveal">
         <p class="eyebrow">I. Her world</p>
-        <h2>Four things in her orbit</h2>
-        <p>Touch a planet.</p>
+        <h2>Four sides of Dinakshie</h2>
+        <p>Choose one to open it.</p>
       </header>
-      <div class="orbit-grid">
-        <div class="system" id="system">
-          <div class="sun"><img src="assets/img/orange.jpg" alt="Dinakshie in a black shirt and orange skirt, sitting on a staircase"></div>
-          <div class="track" id="planets">
-            <button type="button" class="planet" data-i="0" style="--a:0deg"><span>🎬</span><em>Acting</em></button>
-            <button type="button" class="planet" data-i="1" style="--a:90deg"><span>🎙️</span><em>Presenting</em></button>
-            <button type="button" class="planet" data-i="2" style="--a:180deg"><span>📐</span><em>Studies</em></button>
-            <button type="button" class="planet" data-i="3" style="--a:270deg"><span>🤍</span><em>Family</em></button>
-          </div>
-        </div>
-        <div class="planet-card" id="planetCard" aria-live="polite">
-          <h3 id="pTitle">Acting</h3>
-          <p id="pText">She debuted at two in Apaye Thathpara 84,000, a film directed by her father. Her first major role came in 2009 with the television drama Wassana Sihinaya.</p>
-        </div>
+      <div class="panels reveal" id="panels">
+        <button type="button" class="panel on" aria-expanded="true">
+          <img src="assets/img/premiere.jpg" alt="Dinakshie in a pale yellow one-shoulder gown at an evening event" style="object-position:52% 50%" loading="lazy">
+          <span class="p-tag"><i>01</i>The actress</span>
+          <span class="p-body"><b>The actress</b><span>She debuted at two in a film directed by her father. Her first major role came in 2009 with the television drama Wassana Sihinaya.</span></span>
+        </button>
+        <button type="button" class="panel" aria-expanded="false">
+          <img src="assets/img/on-stage.jpg" alt="Dinakshie speaking at a podium in a mustard saree" loading="lazy">
+          <span class="p-tag"><i>02</i>The presenter</span>
+          <span class="p-body"><b>The presenter</b><span>Alongside her acting, Dinakshie works as a television presenter, at home in front of a microphone.</span></span>
+        </button>
+        <button type="button" class="panel" aria-expanded="false">
+          <img src="assets/img/diploma.jpg" alt="Dinakshie smiling with her diploma" loading="lazy">
+          <span class="p-tag"><i>03</i>The scholar</span>
+          <span class="p-body"><b>The scholar</b><span>From Holy Family Convent to the maths stream at Royal Institute, and on to a Higher Diploma in Industrial Studies from The Open University of Sri Lanka.</span></span>
+        </button>
+        <button type="button" class="panel" aria-expanded="false">
+          <img src="assets/img/lakeside.jpg" alt="Dinakshie and Saranga Disasekara smiling beside the water" style="object-position:62% 50%" loading="lazy">
+          <span class="p-tag"><i>04</i>At home</span>
+          <span class="p-body"><b>At home</b><span>The eldest of three sisters, all actresses. She is married to actor Saranga Disasekara, and the two share a YouTube channel.</span></span>
+        </button>
       </div>
     </section>
 
-    <!-- ============ FILM CONSTELLATION ============ -->
+    <!-- ============ CINEMA: 3D poster carousel ============ -->
     <section class="films" id="films">
+      <div class="marquee-word" id="bigYear" aria-hidden="true">1992</div>
       <header class="head reveal">
         <p class="eyebrow">II. Cinema</p>
-        <h2>The film constellation</h2>
-        <p>Every star is a film. Tap one, or let the chart travel by itself.</p>
+        <h2>Now playing, since 1992</h2>
+        <p>Drag the posters, tap one, or press play.</p>
       </header>
-      <div class="chart reveal">
-        <div class="chart-scroll" id="chartScroll">
-          <svg id="starmap" viewBox="0 0 1200 460" role="group" aria-label="Films by year"></svg>
+      <div class="flow" id="flow" tabindex="0" role="group" aria-label="Films. Use the left and right arrow keys."></div>
+      <div class="film-card" aria-live="polite">
+        <button type="button" id="fPrev" aria-label="Previous film">‹</button>
+        <div>
+          <h3 id="fTitle">Apaye Thathpara 84,000</h3>
+          <p class="f-role" id="fRole">as Malini's baby daughter</p>
         </div>
-        <div class="film-card" aria-live="polite">
-          <button type="button" id="fPrev" aria-label="Previous film">‹</button>
-          <div>
-            <p class="f-year" id="fYear">1992</p>
-            <h3 id="fTitle">Apaye Thathpara 84,000</h3>
-            <p class="f-role" id="fRole">as Malini's baby daughter</p>
-          </div>
-          <button type="button" id="fNext" aria-label="Next film">›</button>
-        </div>
-        <button type="button" class="travel" id="travel" aria-pressed="false">▶ Travel the chart</button>
+        <button type="button" id="fNext" aria-label="Next film">›</button>
       </div>
+      <div class="reel" id="reel"></div>
+      <button type="button" class="travel" id="travel" aria-pressed="false">▶ Play the reel</button>
     </section>
 
     <!-- ============ TV GLOBE ============ -->
@@ -157,13 +161,25 @@
       <header class="head reveal">
         <p class="eyebrow">IV. Music videos</p>
         <h2>Four moons</h2>
-        <p>She has played the lead in four music videos.</p>
+        <p>She has played the lead in four music videos. Tap a moon to watch.</p>
       </header>
       <div class="moons">
-        <a class="moon reveal" style="--p:22%" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Tehan+Perera+Unuhuma"><i></i><h3>Unuhuma</h3><p>Tehan Perera</p><small>Find on YouTube ↗</small></a>
-        <a class="moon reveal" style="--p:45%" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Prabudda+Geetharuchi+Yahamin+duka+kiyaganna"><i></i><h3>Yahamin Duka Kiyaganna</h3><p>Prabudda Geetharuchi</p><small>Find on YouTube ↗</small></a>
-        <a class="moon reveal" style="--p:68%" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Doctor+Band+Aya+Enathura"><i></i><h3>Aya Enathura</h3><p>Doctor Band</p><small>Find on YouTube ↗</small></a>
-        <a class="moon reveal" style="--p:100%" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Billy+Fernando+Ra+Ahase"><i></i><h3>Ra Ahase</h3><p>Billy Fernando</p><small>Find on YouTube ↗</small></a>
+        <button type="button" class="moon reveal" data-video="BW3to4PKTGo" data-title="Unuhuma — Tehan Perera">
+          <i><img src="assets/img/mv-unuhuma.jpg" alt="Still from the music video Unuhuma" loading="lazy"><span>▶</span></i>
+          <h3>Unuhuma</h3><p>Tehan Perera</p>
+        </button>
+        <button type="button" class="moon reveal" data-video="woZWucUOv-k" data-title="Yahamin Duka Kiyaganna — Prabuddha Geetharuchi">
+          <i><img src="assets/img/mv-yahamin.jpg" alt="Still from the music video Yahamin Duka Kiyaganna" loading="lazy"><span>▶</span></i>
+          <h3>Yahamin Duka Kiyaganna</h3><p>Prabuddha Geetharuchi</p>
+        </button>
+        <button type="button" class="moon reveal" data-video="ooT45A21Fig" data-title="Aya Enathura — Doctor">
+          <i><img src="assets/img/mv-aya.jpg" alt="Still from the music video Aya Enathura" loading="lazy"><span>▶</span></i>
+          <h3>Aya Enathura</h3><p>Doctor</p>
+        </button>
+        <button type="button" class="moon reveal" data-video="rDP9fFnRJKM" data-title="Ra Ahase — Billy Fernando">
+          <i><img src="assets/img/mv-ra-ahase.jpg" alt="Still from the music video Ra Ahase" loading="lazy"><span>▶</span></i>
+          <h3>Ra Ahase</h3><p>Billy Fernando</p>
+        </button>
       </div>
     </section>
 
@@ -185,19 +201,20 @@
       </ol>
     </section>
 
-    <!-- ============ CARD DECK ============ -->
+    <!-- ============ GALLERY ============ -->
     <section class="frames" id="frames">
       <header class="head reveal">
         <p class="eyebrow">VI. Photos</p>
-        <h2>Draw a card</h2>
-        <p>Swipe the top card away, or use the arrows.</p>
+        <h2>The gallery</h2>
+        <p>Tap any photo to see it large.</p>
       </header>
-      <div class="deck reveal" id="deck"></div>
-      <div class="deck-ctrl">
-        <button type="button" id="cPrev" aria-label="Previous photo">‹</button>
-        <p id="cCap" aria-live="polite"></p>
-        <button type="button" id="cNext" aria-label="Next photo">›</button>
+      <div class="chips" id="chips">
+        <button type="button" data-f="all" aria-pressed="true">All</button>
+        <button type="button" data-f="portrait" aria-pressed="false">Portraits</button>
+        <button type="button" data-f="moment" aria-pressed="false">Moments</button>
+        <button type="button" data-f="screen" aria-pressed="false">On screen</button>
       </div>
+      <div class="gallery" id="gallery"></div>
     </section>
 
     <!-- ============ CONTACT ============ -->
@@ -214,10 +231,17 @@
       </ul>
       <footer>
         <p>Concept portfolio by SYNCODE.</p>
-        <p>Portrait at the top: <a href="https://commons.wikimedia.org/wiki/File:Dinakshie_P.jpg" target="_blank" rel="noopener">"Dinakshie P" by Preveen</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> (cropped). Staircase photo: Gayashan Kavinda. Other photos from Dinakshie's public Instagram.</p>
+        <p>Portrait at the top: <a href="https://commons.wikimedia.org/wiki/File:Dinakshie_P.jpg" target="_blank" rel="noopener">"Dinakshie P" by Preveen</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> (cropped). Staircase photo: Gayashan Kavinda. Other photos from Dinakshie's public Instagram and YouTube channel; music video stills belong to their producers.</p>
       </footer>
     </section>
   </main>
+
+  <dialog class="box" id="box" aria-label="Viewer">
+    <button type="button" class="box-x" id="boxX" aria-label="Close">✕</button>
+    <button type="button" class="box-nav prev" id="boxPrev" aria-label="Previous photo">‹</button>
+    <div id="boxBody"></div>
+    <button type="button" class="box-nav next" id="boxNext" aria-label="Next photo">›</button>
+  </dialog>
 
   <script src="script.js"></script>
 </body>
