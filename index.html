@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dinakshie Priyasad — A Star Chart</title>
+  <meta name="description" content="Dinakshie Priyasad: Sri Lankan actress and television presenter. On screen since the age of two.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Noto+Serif+Sinhala:wght@500&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+  <!-- ============ LOADER: a constellation draws her initial ============ -->
+  <div class="loader" id="loader" role="status" aria-label="Loading">
+    <svg class="loader-chart" viewBox="0 0 400 400" aria-hidden="true">
+      <circle class="ring r1" cx="200" cy="200" r="180" pathLength="100"/>
+      <circle class="ring r2" cx="200" cy="200" r="150"/>
+      <path class="cross" d="M200 6V394M6 200H394" pathLength="100"/>
+      <path class="dline" id="dLine" d="M140 100 L140 200 L140 300 L215 292 L268 250 L286 196 L266 142 L212 108 L140 100" pathLength="100"/>
+      <g class="dstars" id="dStars">
+        <circle cx="140" cy="100" r="6"/><circle cx="140" cy="200" r="4"/><circle cx="140" cy="300" r="5"/><circle cx="215" cy="292" r="4"/>
+        <circle cx="268" cy="250" r="6"/><circle cx="286" cy="196" r="4"/><circle cx="266" cy="142" r="5"/><circle cx="212" cy="108" r="4"/>
+      </g>
+    </svg>
+    <div class="loader-text">
+      <p class="loader-name">Dinakshie</p>
+      <p class="loader-si" lang="si">දිනක්ෂි</p>
+      <p class="loader-pct">plotting the stars · <b id="pct">0</b>%</p>
+    </div>
+    <button type="button" class="loader-skip" id="skip">Skip</button>
+  </div>
+
+  <canvas id="sky" aria-hidden="true"></canvas>
+
+  <header class="top">
+    <a href="#home" class="mark"><span>✦</span> Dinakshie</a>
+    <button type="button" class="menu" id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav">
+      <a href="#orbit">Her world</a>
+      <a href="#films">Films</a>
+      <a href="#tv">Television</a>
+      <a href="#songs">Music videos</a>
+      <a href="#path">Journey</a>
+      <a href="#frames">Photos</a>
+      <a href="#wish">Contact</a>
+    </nav>
+  </header>
+
+  <div class="compass" id="compass" aria-hidden="true"><i></i></div>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow">Actress · Television presenter · Colombo</p>
+        <h1><span>Dinakshie</span><span class="gold">Priyasad</span></h1>
+        <p class="si" lang="si">දිනක්ෂි ප්‍රියසාද්</p>
+        <p class="lede">Her first film role came at two years old. Three decades later, she is still adding stars to the chart.</p>
+        <div class="cta">
+          <a class="btn" href="#films">Trace the constellation</a>
+          <button type="button" class="btn line" id="heroWish">Make a wish ✦</button>
+        </div>
+      </div>
+      <div class="astro" id="astro">
+        <svg class="rings" viewBox="0 0 600 600" aria-hidden="true">
+          <g class="spin s1"><circle cx="300" cy="300" r="290"/><circle class="orb" cx="300" cy="10" r="7"/><circle class="orb small" cx="590" cy="300" r="4"/></g>
+          <g class="spin s2"><circle class="dash" cx="300" cy="300" r="255"/><circle class="orb" cx="45" cy="300" r="5"/></g>
+          <g class="spin s3"><circle class="ticks" cx="300" cy="300" r="272"/></g>
+        </svg>
+        <figure class="arch"><img src="assets/img/2016.jpg" alt="Dinakshie Priyasad smiling in a red saree at an event"></figure>
+        <p class="astro-label">18 · 03 · 1990<br><small>Colombo</small></p>
+      </div>
+    </section>
+
+    <section class="numbers" aria-label="In numbers">
+      <div><b data-count="34">34</b><span>years since her first film</span></div>
+      <div><b data-count="15">15</b><span>films charted here</span></div>
+      <div><b data-count="20">20</b><span>television dramas</span></div>
+      <div><b data-count="1.2" data-dec="1" data-suffix="M">1.2M</b><span>Instagram followers, Dec 2026</span></div>
+    </section>
+
+    <!-- ============ ORBIT ============ -->
+    <section class="orbit" id="orbit">
+      <header class="head reveal">
+        <p class="eyebrow">I. Her world</p>
+        <h2>Four things in her orbit</h2>
+        <p>Touch a planet.</p>
+      </header>
+      <div class="orbit-grid">
+        <div class="system" id="system">
+          <div class="sun"><img src="assets/img/orange.jpg" alt="Dinakshie in a black shirt and orange skirt, sitting on a staircase"></div>
+          <div class="track" id="planets">
+            <button type="button" class="planet" data-i="0" style="--a:0deg"><span>🎬</span><em>Acting</em></button>
+            <button type="button" class="planet" data-i="1" style="--a:90deg"><span>🎙️</span><em>Presenting</em></button>
+            <button type="button" class="planet" data-i="2" style="--a:180deg"><span>📐</span><em>Studies</em></button>
+            <button type="button" class="planet" data-i="3" style="--a:270deg"><span>🤍</span><em>Family</em></button>
+          </div>
+        </div>
+        <div class="planet-card" id="planetCard" aria-live="polite">
+          <h3 id="pTitle">Acting</h3>
+          <p id="pText">She debuted at two in Apaye Thathpara 84,000, a film directed by her father. Her first major role came in 2009 with the television drama Wassana Sihinaya.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FILM CONSTELLATION ============ -->
+    <section class="films" id="films">
+      <header class="head reveal">
+        <p class="eyebrow">II. Cinema</p>
+        <h2>The film constellation</h2>
+        <p>Every star is a film. Tap one, or let the chart travel by itself.</p>
+      </header>
+      <div class="chart reveal">
+        <div class="chart-scroll" id="chartScroll">
+          <svg id="starmap" viewBox="0 0 1200 460" role="group" aria-label="Films by year"></svg>
+        </div>
+        <div class="film-card" aria-live="polite">
+          <button type="button" id="fPrev" aria-label="Previous film">‹</button>
+          <div>
+            <p class="f-year" id="fYear">1992</p>
+            <h3 id="fTitle">Apaye Thathpara 84,000</h3>
+            <p class="f-role" id="fRole">as Malini's baby daughter</p>
+          </div>
+          <button type="button" id="fNext" aria-label="Next film">›</button>
+        </div>
+        <button type="button" class="travel" id="travel" aria-pressed="false">▶ Travel the chart</button>
+      </div>
+    </section>
+
+    <!-- ============ TV GLOBE ============ -->
+    <section class="tv" id="tv">
+      <header class="head reveal">
+        <p class="eyebrow">III. Television</p>
+        <h2>A whole globe of stories</h2>
+        <p>Drag to spin it. Tap a drama to hold it still.</p>
+      </header>
+      <div class="globe-wrap">
+        <div class="globe" id="globe"></div>
+        <div class="drama" aria-live="polite">
+          <p class="eyebrow">Now showing</p>
+          <h3 id="dTitle">Sandagiri Pawwa</h3>
+          <p id="dText">The lead, a teacher who rises out of extreme poverty. She has called it her most challenging role.</p>
+        </div>
+      </div>
+      <p class="web reveal">On the web: <b>.Com</b> (Ceylix, 2020) · <b>Under One Roof</b> (MCC Prime, 2023)</p>
+    </section>
+
+    <!-- ============ MUSIC VIDEOS ============ -->
+    <section class="songs" id="songs">
+      <header class="head reveal">
+        <p class="eyebrow">IV. Music videos</p>
+        <h2>Four moons</h2>
+        <p>She has played the lead in four music videos.</p>
+      </header>
+      <div class="moons">
+        <a class="moon reveal" style="--p:22%" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Tehan+Perera+Unuhuma"><i></i><h3>Unuhuma</h3><p>Tehan Perera</p><small>Find on YouTube ↗</small></a>
+        <a class="moon reveal" style="--p:45%" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Prabudda+Geetharuchi+Yahamin+duka+kiyaganna"><i></i><h3>Yahamin Duka Kiyaganna</h3><p>Prabudda Geetharuchi</p><small>Find on YouTube ↗</small></a>
+        <a class="moon reveal" style="--p:68%" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Doctor+Band+Aya+Enathura"><i></i><h3>Aya Enathura</h3><p>Doctor Band</p><small>Find on YouTube ↗</small></a>
+        <a class="moon reveal" style="--p:100%" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Billy+Fernando+Ra+Ahase"><i></i><h3>Ra Ahase</h3><p>Billy Fernando</p><small>Find on YouTube ↗</small></a>
+      </div>
+    </section>
+
+    <!-- ============ JOURNEY ============ -->
+    <section class="path" id="path">
+      <header class="head reveal">
+        <p class="eyebrow">V. Journey</p>
+        <h2>Plotted point by point</h2>
+      </header>
+      <ol class="points" id="points">
+        <li class="reveal"><b>1992</b><h3>First frame</h3><p>Two years old, in her father Dinesh Priyasad's film <em>Apaye Thathpara 84,000</em>.</p></li>
+        <li class="reveal"><b>2009</b><h3>First major roles</h3><p><em>Wassana Sihinaya</em> and <em>Sandagiri Pawwa</em> bring her to television audiences.</p></li>
+        <li class="reveal"><b>2015</b><h3>Serina</h3><p><em>Me Wage Adarayak</em>, listed with merit awards at the Sarasaviya and Presidential Film Awards.</p></li>
+        <li class="reveal"><b>2018</b><h3>Sisters win together</h3><p>She and Shanudrie take the Derana Star City Twenty-20 title.</p></li>
+        <li class="reveal"><b>2020</b><h3>A new chapter</h3><p>Marries actor Saranga Disasekara.</p></li>
+        <li class="reveal"><b>2021</b><h3>In print</h3><p>Features in Raffealla Fernando's Celebrity Calendar.</p></li>
+        <li class="reveal"><b>2024</b><h3>A busy year</h3><p><em>Visal Adare</em>, <em>Mandara</em>, <em>Wishma</em>, and Menaka in the series <em>Take Care</em>.</p></li>
+        <li class="reveal feature"><b>2026</b><h3>Diploma in hand</h3><p>She posts her Higher Diploma in Industrial Studies from The Open University of Sri Lanka.</p><img src="assets/img/diploma.jpg" alt="Dinakshie smiling with her diploma from The Open University of Sri Lanka" loading="lazy"></li>
+      </ol>
+    </section>
+
+    <!-- ============ CARD DECK ============ -->
+    <section class="frames" id="frames">
+      <header class="head reveal">
+        <p class="eyebrow">VI. Photos</p>
+        <h2>Draw a card</h2>
+        <p>Swipe the top card away, or use the arrows.</p>
+      </header>
+      <div class="deck reveal" id="deck"></div>
+      <div class="deck-ctrl">
+        <button type="button" id="cPrev" aria-label="Previous photo">‹</button>
+        <p id="cCap" aria-live="polite"></p>
+        <button type="button" id="cNext" aria-label="Next photo">›</button>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="wish" id="wish">
+      <p class="eyebrow reveal">VII. Contact</p>
+      <h2 class="reveal">Follow the <em>brightest</em> one.</h2>
+      <button type="button" class="btn reveal" id="wishBtn">Make a wish ✦</button>
+      <p class="wish-msg" id="wishMsg" aria-live="polite"></p>
+      <ul class="links reveal">
+        <li><a href="https://www.instagram.com/dinakshie/" target="_blank" rel="noopener"><span>Instagram</span><small>@dinakshie ↗</small></a></li>
+        <li><a href="https://www.youtube.com/@saranga-dinakshie" target="_blank" rel="noopener"><span>YouTube</span><small>Saranga &amp; Dinakshie ↗</small></a></li>
+        <li><a href="https://www.imdb.com/name/nm6512505/" target="_blank" rel="noopener"><span>IMDb</span><small>Filmography ↗</small></a></li>
+        <li><a href="https://en.wikipedia.org/wiki/Dinakshie_Priyasad" target="_blank" rel="noopener"><span>Wikipedia</span><small>Biography ↗</small></a></li>
+      </ul>
+      <footer>
+        <p>Concept portfolio by SYNCODE.</p>
+        <p>Portrait at the top: <a href="https://commons.wikimedia.org/wiki/File:Dinakshie_P.jpg" target="_blank" rel="noopener">"Dinakshie P" by Preveen</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> (cropped). Staircase photo: Gayashan Kavinda. Other photos from Dinakshie's public Instagram.</p>
+      </footer>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
